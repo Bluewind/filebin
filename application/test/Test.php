@@ -73,7 +73,6 @@ abstract class Test {
 		curl_setopt($handle,  CURLOPT_RETURNTRANSFER, TRUE);
 		curl_exec($handle);
 		$status = curl_getinfo($handle, CURLINFO_HTTP_CODE);
-		curl_close($handle);
 
 		if ($status == 200) {
 			return true;
@@ -136,7 +135,6 @@ abstract class Test {
 
 		$result = curl_exec($curl);
 
-		curl_close($curl);
 		return $result;
 	}
 
