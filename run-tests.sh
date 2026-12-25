@@ -1,10 +1,15 @@
 #!/bin/bash
 #
 # This runs the testsuite. Arguments are passed to prove.
+# --coverage enables code coverage collection (disabled by default).
 #
 
 export ENVIRONMENT="testsuite"
-export COLLECT_COVERAGE=1
+
+if [[ "$1" == "--coverage" ]]; then
+	export COLLECT_COVERAGE=1
+	shift
+fi
 
 if [[ $COLLECT_COVERAGE = 1 ]]; then
 	export XDEBUG_MODE=coverage
