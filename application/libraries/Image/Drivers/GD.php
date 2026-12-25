@@ -200,12 +200,7 @@ class GD implements \libraries\Image\ImageDriver {
 	{
 		assert($new !== false);
 
-		$old = $this->img;
 		$this->img = $new;
-
-		if ($old != null) {
-			imagedestroy($old);
-		}
 	}
 
 	private function fix_alpha()
